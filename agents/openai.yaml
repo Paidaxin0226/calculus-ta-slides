@@ -1,0 +1,4 @@
+interface:
+  display_name: "Calculus TA Session Slides"
+  short_description: "涵蓋大學微積分各章，簡單英文搭配中文與逐頁解法，輸出 PPTX 和 PDF"
+  default_prompt: "使用 $calculus-ta-slides 依我指定的大學微積分主題直接生成習題簡報，採簡單英文、旁側中文翻譯、LaTeX 公式及逐頁累積解法，加上封面和章節頁，並交付 PPTX 與 PDF。"

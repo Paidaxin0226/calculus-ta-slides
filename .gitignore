@@ -1,0 +1,6 @@
+/node_modules/
+/output/
+__pycache__/
+*.pyc
+/assets/original-reference.pptx
+/assets/question-template.pptx

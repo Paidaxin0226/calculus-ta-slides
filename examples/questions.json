@@ -1,0 +1,105 @@
+{
+  "topicTitle": "Sequences and Series",
+  "questions": [
+    {
+      "title": "Example 1",
+      "prompt": "Find the limit of the sequence.",
+      "body": "a_n=\\frac{3n+1}{2n+5},\\qquad n\\in\\mathbb N,\\ n\\ge1",
+      "translation": "求這個數列的極限。",
+      "steps": [
+        {
+          "text": "Divide both parts by n, which is positive.",
+          "latex": "a_n=\\frac{(3n+1)/n}{(2n+5)/n}=\\frac{3+\\frac1n}{2+\\frac5n}",
+          "zh": "n 為正，可以將\n分子、分母同除以 n。"
+        },
+        {
+          "text": "Find both limits; the lower one is nonzero.",
+          "latex": "\\lim_{n\\to\\infty}\\left(3+\\frac1n\\right)=3,\\quad\\lim_{n\\to\\infty}\\left(2+\\frac5n\\right)=2\\ne0",
+          "zh": "分別求分子、分母\n的極限，並確認\n分母極限不為 0。"
+        },
+        {
+          "text": "Apply the quotient rule for limits.",
+          "latex": "\\lim_{n\\to\\infty}a_n=\\frac{\\lim_{n\\to\\infty}(3+\\frac1n)}{\\lim_{n\\to\\infty}(2+\\frac5n)}=\\frac32",
+          "zh": "符合極限商法則，\n因此可以取兩個\n極限的比值。"
+        }
+      ],
+      "origin": "generated",
+      "source": "Generated exercise. Example 3(a) and 3(b) are two parts of one question. Proof checked using limit laws, finite geometric sums, alternating series test, and integral comparison."
+    },
+    {
+      "title": "Example 2",
+      "prompt": "Does it converge? If yes, find the sum.",
+      "body": "\\sum_{n=0}^{\\infty}3\\left(\\frac12\\right)^n",
+      "translation": "判斷是否收斂。\n若收斂，求總和。",
+      "steps": [
+        {
+          "text": "Write the finite partial sum.",
+          "latex": "S_N=\\sum_{n=0}^{N}3\\left(\\frac12\\right)^n=6\\left(1-2^{-(N+1)}\\right)",
+          "zh": "先使用有限等比和\n公式，寫出從第 0 項\n到第 N 項的部分和。"
+        },
+        {
+          "text": "The remaining power tends to zero.",
+          "latex": "0<\\frac12<1\\quad\\Longrightarrow\\quad\\lim_{N\\to\\infty}2^{-(N+1)}=0",
+          "zh": "底數在 0 與 1 之間，\n所以剩下的冪次項\n趨近於 0。"
+        },
+        {
+          "text": "The series sum is the limit of partial sums.",
+          "latex": "\\sum_{n=0}^{\\infty}3\\left(\\frac12\\right)^n=\\lim_{N\\to\\infty}S_N=6(1-0)=6",
+          "zh": "部分和極限存在，\n所以級數收斂，\n且總和等於 6。"
+        }
+      ],
+      "origin": "generated",
+      "source": "Generated exercise. Example 3(a) and 3(b) are two parts of one question. Proof checked using limit laws, finite geometric sums, alternating series test, and integral comparison."
+    },
+    {
+      "title": "Example 3(a)",
+      "prompt": "Show that the alternating series converges.",
+      "body": "\\sum_{n=1}^{\\infty}a_n,\\qquad a_n=\\frac{(-1)^{n+1}}n",
+      "translation": "先證明原來的\n交錯級數收斂。",
+      "steps": [
+        {
+          "text": "Check positivity and decreasing sizes.",
+          "latex": "b_n=\\frac1n>0,\\qquad b_n-b_{n+1}=\\frac1{n(n+1)}>0",
+          "zh": "對所有正整數 n，\n絕對值皆為正，\n且嚴格遞減。"
+        },
+        {
+          "text": "Check the zero limit.",
+          "latex": "\\lim_{n\\to\\infty}b_n=\\lim_{n\\to\\infty}\\frac1n=0",
+          "zh": "確認絕對值趨近於 0，\n滿足交錯級數判別法\n的另一個條件。"
+        },
+        {
+          "text": "Apply the alternating series test.",
+          "latex": "\\exists S\\in\\mathbb R:\\quad\\lim_{N\\to\\infty}\\sum_{n=1}^{N}(-1)^{n+1}b_n=S",
+          "zh": "由交錯級數判別法，\n部分和有有限極限，\n因此原級數收斂。"
+        }
+      ],
+      "origin": "generated",
+      "source": "Generated exercise. Example 3(a) and 3(b) are two parts of one question. Proof checked using limit laws, finite geometric sums, alternating series test, and integral comparison."
+    },
+    {
+      "title": "Example 3(b)",
+      "prompt": "Test for absolute convergence.",
+      "body": "\\sum_{n=1}^{\\infty}|a_n|,\\qquad a_n=\\frac{(-1)^{n+1}}n",
+      "translation": "再判斷取絕對值後\n是否仍然收斂。",
+      "steps": [
+        {
+          "text": "Take absolute values and define partial sums.",
+          "latex": "|a_n|=\\frac1n,\\qquad H_N=\\sum_{n=1}^{N}\\frac1n",
+          "zh": "取絕對值後，\n得到調和級數。\n用 H 表示其部分和。"
+        },
+        {
+          "text": "Compare each term with an integral.",
+          "latex": "\\frac1n\\ge\\int_n^{n+1}\\frac{dx}{x}\\quad\\Longrightarrow\\quad H_N\\ge\\int_1^{N+1}\\frac{dx}{x}=\\ln(N+1)",
+          "zh": "在每個區間內，\n被積函數不超過 1/n。\n逐段相加得到\n部分和的下界。"
+        },
+        {
+          "text": "The series converges conditionally.",
+          "latex": "\\ln(N+1)\\to+\\infty\\quad\\Longrightarrow\\quad H_N\\to+\\infty",
+          "zh": "下界趨向正無窮，\n故絕對值級數發散。\n配合 (a)，原級數\n為條件收斂。"
+        }
+      ],
+      "origin": "generated",
+      "source": "Generated exercise. Example 3(a) and 3(b) are two parts of one question. Proof checked using limit laws, finite geometric sums, alternating series test, and integral comparison."
+    }
+  ]
+}
